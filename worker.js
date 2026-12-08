@@ -1,6 +1,13 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Redirecionar HTTP → HTTPS
+    if (url.protocol === 'http:') {
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
+
     const path = url.pathname;
 
     const response = await env.ASSETS.fetch(request);
